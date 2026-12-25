@@ -55,65 +55,81 @@ dialog{border:1px solid #d3ddec;border-radius:16px;width:min(510px,94vw);padding
 <form class="form" id="newForm"><label>资产文件<input type="file" id="file" accept="image/*,video/*,.ttf,.otf,.pdf" required></label>
 <label>资产名称<input id="newName" required placeholder="输入名称"></label>
 <label>资产类型<select id="newType"><option>商品图片</option><option>商品视频</option><option>品牌 Logo</option><option>品牌规范</option><option>字体</option></select></label>
-<label>关联商品<input id="newProduct" placeholder="可选"></label><label>品牌<input id="newBrand" placeholder="可选"></label>
+<label>关联商品<select id="newProduct"><option value="">不关联商品（品牌/公共资产）</option></select></label><label>品牌<input id="newBrand" placeholder="可选"></label>
 <button class="primary" type="submit">添加到资产库</button></form></dialog>
-<script src="案例与分页.js"></script><script>
+<script src="案例与分页.js"></script><script src="素材媒体.js"></script><script src="商品数据.js"></script><script src="资产关联数据.js"></script><script>
 const $=id=>document.getElementById(id);
-let assets=[
-{name:'婴儿湿巾  /  商品主图',type:'商品图片',product:'婴儿湿巾',brand:'初芽',source:'商品库同步',date:'12月10日',symbol:'巾'},
-{name:'保温奶瓶  /  白底图',type:'商品图片',product:'婴儿保温奶瓶',brand:'初芽',source:'商品库同步',date:'12月09日',symbol:'瓶'},
-{name:'婴儿睡袋  /  场景图',type:'商品图片',product:'婴儿睡袋',brand:'初芽',source:'手动上传',date:'12月08日',symbol:'袋'},
-{name:'湿巾  /  使用演示',type:'商品视频',product:'婴儿湿巾',brand:'初芽',source:'手动上传',date:'12月07日',symbol:'视频'},
-{name:'初芽  /  品牌标识',type:'品牌 Logo',product:'',brand:'初芽',source:'品牌资产库',date:'12月05日',symbol:'初芽'},
-{name:'初芽  /  品牌视觉规范',type:'品牌规范',product:'',brand:'初芽',source:'品牌资产库',date:'12月03日',symbol:'文件'},
-{name:'品牌标题字体',type:'字体',product:'',brand:'初芽',source:'品牌资产库',date:'12月01日',symbol:'Aa'}
-];
-const types=['全部资产','商品图片','商品视频','品牌 Logo','品牌规范','字体'];let active='全部资产',selected=-1;
+const types=['全部资产','商品图片','商品视频','品牌 Logo','品牌规范','字体'];
+let active='全部资产',selectedId=null,assets=[];
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function productById(id){return ProductData.all().find(p=>p.id===id);}
+function loadAssets(){assets=AssetData.all();}
 function artwork(a){
- const art=el('div','art');const palette={'商品图片':['#e3ecff','#c4d7fa'],'商品视频':['#e0f3ef','#bfe4db'],'品牌 Logo':['#eee7ff','#d3c2f7'],'品牌规范':['#fdf0df','#f2d5ad'],'字体':['#e7ecf5','#cdd9eb']};
+ const art=el('div','art');
+ const palette={'商品图片':['#e3ecff','#c4d7fa'],'商品视频':['#e0f3ef','#bfe4db'],'品牌 Logo':['#eee7ff','#d3c2f7'],'品牌规范':['#fdf0df','#f2d5ad'],'字体':['#e7ecf5','#cdd9eb']};
  const colors=palette[a.type]||palette['商品图片'];art.style.background='linear-gradient(135deg,'+colors.join(',')+')';
- if(a.url&&a.mime&&a.mime.startsWith('image/')){const img=el('img');img.src=a.url;img.alt=a.name;img.style.cssText='width:100%;height:100%;object-fit:contain';art.append(img);}
- else{art.append(el('div','symbol',a.symbol||'文件'));}
+ if(a.mediaId&&/^(image\/|video\/)/.test(a.mediaType||''))MediaStore.mount(art,a,false);else art.append(el('div','symbol',a.symbol||'文件'));
  art.append(el('span','tag',a.type));return art;
 }
-function detailMedia(a){
- const frame=artwork(a);
- if(a.url&&a.mime&&a.mime.startsWith('video/')){
-  frame.replaceChildren();const video=el('video');video.src=a.url;video.controls=true;video.style.cssText='width:100%;height:100%;object-fit:contain';frame.append(video);
- }
- return frame;
+function fillProductOptions(select,selected=''){
+ select.replaceChildren(new Option('不关联商品（品牌/公共资产）',''));
+ ProductData.all().forEach(p=>select.add(new Option(p.name+'（'+p.code+'）',p.id)));
+ select.value=selected||'';
 }
 function options(){
- for(const [id,key,label] of [['product','product','全部关联商品'],['brand','brand','全部品牌']]){
-  const prev=$(id).value;$(id).replaceChildren(new Option(label,''));
-  [...new Set(assets.map(a=>a[key]).filter(Boolean))].forEach(v=>$(id).add(new Option(v,v)));
-  $(id).value=prev;
- }
+ const current=$('product').value,productFilter=$('product');
+ productFilter.replaceChildren(new Option('全部关联商品',''));
+ ProductData.all().forEach(p=>productFilter.add(new Option(p.name+'（'+p.code+'）',p.id)));
+ productFilter.value=current;
+ const brandCurrent=$('brand').value;$('brand').replaceChildren(new Option('全部品牌',''));
+ [...new Set(AssetData.all().map(a=>a.brand).filter(Boolean))].sort().forEach(v=>$('brand').add(new Option(v,v)));
+ $('brand').value=brandCurrent;fillProductOptions($('newProduct'));
 }
-assets.push(...DemoCases.cases.map((a,i)=>({
- name:a.name+'  /  商品图',product:a.product,brand:'母婴品牌 '+(i%4+1),type:'商品图片',
- source:i%2?'上传':'内部同步',date:'12月'+String(10-Math.floor(i/4)).padStart(2,'0'),symbol:a.icon
-})));
 function render(){
- $('tabs').replaceChildren();types.forEach(t=>{const b=el('button','tab'+(active===t?' active':''),t);b.onclick=()=>{active=t;render();};$('tabs').append(b);});
- const q=$('search').value.trim().toLowerCase();const grid=$('grid');grid.replaceChildren();
- const matches=assets.map((a,i)=>({a,i})).filter(({a})=>(active==='全部资产'||a.type===active)&&(!q||(a.name+a.product+a.brand).toLowerCase().includes(q))&&(!$('product').value||a.product===$('product').value)&&(!$('brand').value||a.brand===$('brand').value)&&(!$('source').value||a.source===$('source').value));
+ loadAssets();$('tabs').replaceChildren();
+ types.forEach(t=>{const b=el('button','tab'+(active===t?' active':''),t);b.onclick=()=>{active=t;render();};$('tabs').append(b);});
+ const q=$('search').value.trim().toLowerCase(),grid=$('grid');grid.replaceChildren();
+ const matches=assets.filter(a=>(active==='全部资产'||a.type===active)&&(!q||(a.name+(a.product||'')+a.brand).toLowerCase().includes(q))&&(!$('product').value||a.productId===$('product').value)&&(!$('brand').value||a.brand===$('brand').value)&&(!$('source').value||a.source===$('source').value));
  $('count').textContent='共 '+matches.length+' 项资产';
  const [from,to]=DemoCases.pager('grid',matches.length,render);
- matches.slice(from,to).forEach(({a,i})=>{const card=el('button','asset');card.append(artwork(a));const info=el('div','assetinfo');info.append(el('b','',a.name),el('p','muted',a.product||a.brand+'  /  品牌资源'));const foot=el('div','assetfoot');foot.append(el('span','',a.source),el('span','',a.date));info.append(foot);card.append(info);card.onclick=()=>openDetail(i);grid.append(card);});
+ matches.slice(from,to).forEach(a=>{
+  const card=el('button','asset');card.append(artwork(a));const info=el('div','assetinfo');
+  info.append(el('b','',a.name),el('p','muted',a.product||(a.productNameSnapshot?'原商品：'+a.productNameSnapshot+'（已解除关联）':a.brand+' / 品牌资源')));
+  const foot=el('div','assetfoot');foot.append(el('span','',a.source||'手动上传'),el('span','',a.date||''));info.append(foot);card.append(info);
+  card.onclick=()=>openDetail(a.id);grid.append(card);
+ });
  if(!matches.length)grid.append(el('div','empty','暂无匹配资产，请调整筛选条件。'));
 }
-function openDetail(i){
- selected=i;const a=assets[i];$('detailTitle').textContent='资产详情';$('detailArt').replaceChildren(detailMedia(a));const box=$('detailFields');box.replaceChildren();
- for(const [key,label] of [['name','资产名称'],['product','关联商品'],['brand','品牌']]){const l=el('label','',label);const input=el('input');input.value=a[key];input.dataset.key=key;l.append(input);box.append(l);}
- box.append(el('p','muted',a.type+'  /  '+a.source+'  /  '+a.date));$('detail').showModal();
+function openDetail(id){
+ selectedId=id;const a=assets.find(x=>x.id===id);if(!a)return;
+ $('detailTitle').textContent='资产详情';const frame=el('div','art');
+ if(a.mediaId&&/^(image\/|video\/)/.test(a.mediaType||''))MediaStore.mount(frame,a,true);else frame.append(el('div','symbol',a.symbol||'文件'));
+ $('detailArt').replaceChildren(frame);const box=$('detailFields');box.replaceChildren();
+ const l=el('label','','资产名称'),input=el('input');input.value=a.name||'';input.dataset.key='name';l.append(input);box.append(l);
+ const pl=el('label','','关联商品'),ps=el('select');ps.id='detailProduct';fillProductOptions(ps,a.productId||'');pl.append(ps);box.append(pl);
+ const bl=el('label','','品牌'),brand=el('input');brand.value=a.brand||'';brand.id='detailBrand';bl.append(brand);box.append(bl);
+ box.append(el('p','muted',(a.type||'')+' / '+(a.source||'')+' / '+(a.date||'')));$('detail').showModal();
 }
-$('saveDetail').onclick=()=>{const a=assets[selected];$('detailFields').querySelectorAll('input').forEach(e=>{if(e.value.trim()||e.dataset.key!=='name')a[e.dataset.key]=e.value.trim();});$('detail').close();options();render();};
+$('saveDetail').onclick=()=>{
+ const a=AssetData.all().find(x=>x.id===selectedId);if(!a)return;
+ const name=$('detailFields').querySelector('input[data-key="name"]').value.trim(),productId=$('detailProduct').value,p=productById(productId);
+ AssetData.save({...a,name:name||a.name,productId:productId||null,productNameSnapshot:p?.name||'',brand:p?.brand||$('detailBrand').value.trim()});
+ $('detail').close();options();render();
+};
 $('closeDetail').onclick=()=>$('detail').close();
 ['search','product','brand','source'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',render));
 $('clear').onclick=()=>{['search','product','brand','source'].forEach(id=>$(id).value='');active='全部资产';render();};
-$('upload').onclick=()=>$('newAsset').showModal();$('cancel').onclick=()=>$('newAsset').close();
-$('newForm').onsubmit=e=>{e.preventDefault();const file=$('file').files[0];if(!file)return;assets.unshift({name:$('newName').value.trim(),type:$('newType').value,product:$('newProduct').value.trim(),brand:$('newBrand').value.trim(),source:'手动上传',date:'刚刚',symbol:'文件',mime:file.type,url:URL.createObjectURL(file)});$('newAsset').close();$('newForm').reset();active='全部资产';['search','product','brand','source'].forEach(id=>$(id).value='');options();render();};
-options();render();
-</script><script src="个人设置.js"></script></body></html>
+$('upload').onclick=()=>{fillProductOptions($('newProduct'));$('newBrand').value='';$('newAsset').showModal();};
+$('newProduct').onchange=()=>{const p=productById($('newProduct').value);if(p)$('newBrand').value=p.brand||'';};
+$('cancel').onclick=()=>$('newAsset').close();
+$('newForm').onsubmit=async e=>{
+ e.preventDefault();const file=$('file').files[0];if(!file)return;
+ const id='asset-'+crypto.randomUUID(),mediaId='media-'+id,p=productById($('newProduct').value);
+ try{await MediaStore.put(mediaId,file);}catch(err){alert('文件保存失败，请重试。');return;}
+ const type=$('newType').value;
+ AssetData.save({id,name:$('newName').value.trim(),type,productId:p?.id||null,productNameSnapshot:p?.name||'',brand:p?.brand||$('newBrand').value.trim(),source:'手动上传',date:'刚刚',symbol:type==='商品视频'?'视频':'文件',mediaId,mediaType:file.type||''});
+ $('newAsset').close();$('newForm').reset();options();active='全部资产';['search','product','brand','source'].forEach(id=>$(id).value='');render();
+};
+const params=new URLSearchParams(location.search),initialProduct=params.get('productId')||'';
+loadAssets();options();if(initialProduct&&productById(initialProduct))$('product').value=initialProduct;render();
+</script></body></html>
