@@ -68,8 +68,18 @@ function artwork(a){
  const art=el('div','art');
  const palette={'商品图片':['#e3ecff','#c4d7fa'],'商品视频':['#e0f3ef','#bfe4db'],'品牌 Logo':['#eee7ff','#d3c2f7'],'品牌规范':['#fdf0df','#f2d5ad'],'字体':['#e7ecf5','#cdd9eb']};
  const colors=palette[a.type]||palette['商品图片'];art.style.background='linear-gradient(135deg,'+colors.join(',')+')';
- if(a.mediaId&&/^(image\/|video\/)/.test(a.mediaType||''))MediaStore.mount(art,a,false);else art.append(el('div','symbol',a.symbol||'文件'));
- art.append(el('span','tag',a.type));return art;
+ art.append(el('div','symbol',a.symbol||'文件'));art.append(el('span','tag',a.type));return art;
+}
+function loadAssetMedia(container,a,controls=false){
+ if(!a.mediaId||!/^(image\/|video\/)/.test(a.mediaType||''))return;
+ MediaStore.get(a.mediaId).then(file=>{
+  if(!file||!container.isConnected)return;
+  const video=file.type.startsWith('video/'),media=el(video?'video':'img');
+  media.src=URL.createObjectURL(file);media.alt=a.name||'';
+  media.style.cssText='width:100%;height:100%;object-fit:contain;position:absolute;inset:0';
+  if(video){media.controls=controls;media.preload='metadata';}
+  const tag=container.querySelector('.tag');container.insertBefore(media,tag||null);
+ }).catch(()=>{});
 }
 function fillProductOptions(select,selected=''){
  select.replaceChildren(new Option('不关联商品（品牌/公共资产）',''));
@@ -96,15 +106,14 @@ function render(){
   const card=el('button','asset');card.append(artwork(a));const info=el('div','assetinfo');
   info.append(el('b','',a.name),el('p','muted',a.product||(a.productNameSnapshot?'原商品：'+a.productNameSnapshot+'（已解除关联）':a.brand+' / 品牌资源')));
   const foot=el('div','assetfoot');foot.append(el('span','',a.source||'手动上传'),el('span','',a.date||''));info.append(foot);card.append(info);
-  card.onclick=()=>openDetail(a.id);grid.append(card);
+  card.onclick=()=>openDetail(a.id);grid.append(card);loadAssetMedia(card.querySelector('.art'),a,false);
  });
  if(!matches.length)grid.append(el('div','empty','暂无匹配资产，请调整筛选条件。'));
 }
 function openDetail(id){
  selectedId=id;const a=assets.find(x=>x.id===id);if(!a)return;
- $('detailTitle').textContent='资产详情';const frame=el('div','art');
- if(a.mediaId&&/^(image\/|video\/)/.test(a.mediaType||''))MediaStore.mount(frame,a,true);else frame.append(el('div','symbol',a.symbol||'文件'));
- $('detailArt').replaceChildren(frame);const box=$('detailFields');box.replaceChildren();
+ $('detailTitle').textContent='资产详情';const frame=el('div','art');frame.append(el('div','symbol',a.symbol||'文件'));
+ $('detailArt').replaceChildren(frame);loadAssetMedia(frame,a,true);const box=$('detailFields');box.replaceChildren();
  const l=el('label','','资产名称'),input=el('input');input.value=a.name||'';input.dataset.key='name';l.append(input);box.append(l);
  const pl=el('label','','关联商品'),ps=el('select');ps.id='detailProduct';fillProductOptions(ps,a.productId||'');pl.append(ps);box.append(pl);
  const bl=el('label','','品牌'),brand=el('input');brand.value=a.brand||'';brand.id='detailBrand';bl.append(brand);box.append(bl);
