@@ -3,7 +3,7 @@ window.AssetData=(()=>{
  const today=()=>new Date().toLocaleDateString('zh-CN',{month:'2-digit',day:'2-digit'});
  function seed(){
   const products=ProductData.all();
-  const rows=products.map(p=>({id:'product-cover-'+p.id,productId:p.id,productNameSnapshot:p.name,name:p.name+' 商品主图',type:'商品图片',brand:p.brand||'',source:'商品库同步',date:today(),symbol:p.name.slice(0,2),mediaId:p.mediaId||'',mediaType:p.mediaId?'image/*':''}));
+  const rows=products.map(p=>({id:'product-cover-'+p.id,productId:p.id,productNameSnapshot:p.name,name:p.name+' 商品主图',type:'商品图片',brand:p.brand||'',source:'商品库同步',date:today(),symbol:p.name.slice(0,2),mediaId:p.mediaId||'',remoteUrl:p.imageUrl||'',mediaType:(p.mediaId||p.imageUrl)?'image/*':''}));
   const wet=products.find(p=>p.name==='婴儿湿巾'),sleep=products.find(p=>p.name==='婴儿睡袋');
   if(wet)rows.push({id:'demo-wet-wipes-video',productId:wet.id,productNameSnapshot:wet.name,name:'婴儿湿巾 / 使用演示',type:'商品视频',brand:wet.brand||'',source:'手动上传',date:today(),symbol:'视频'});
   if(sleep)rows.push({id:'demo-sleeping-bag-scene',productId:sleep.id,productNameSnapshot:sleep.name,name:'婴儿睡袋 / 场景图',type:'商品图片',brand:sleep.brand||'',source:'手动上传',date:today(),symbol:'袋'});
@@ -33,7 +33,7 @@ window.AssetData=(()=>{
   let list=read(),changed=false;const ids=new Set(list.map(a=>a.id));
   ProductData.all().forEach(p=>{
    const id='product-cover-'+p.id;
-   if(!ids.has(id)){list.push({id,productId:p.id,productNameSnapshot:p.name,name:p.name+' 商品主图',type:'商品图片',brand:p.brand||'',source:'商品库同步',date:today(),symbol:p.name.slice(0,2),mediaId:p.mediaId||'',mediaType:p.mediaId?'image/*':''});changed=true;}
+   if(!ids.has(id)){list.push({id,productId:p.id,productNameSnapshot:p.name,name:p.name+' 商品主图',type:'商品图片',brand:p.brand||'',source:'商品库同步',date:today(),symbol:p.name.slice(0,2),mediaId:p.mediaId||'',remoteUrl:p.imageUrl||'',mediaType:(p.mediaId||p.imageUrl)?'image/*':''});changed=true;}
    else{
     const i=list.findIndex(a=>a.id===id),old=list[i];
     if(old.productId!==p.id||old.productNameSnapshot!==p.name||old.mediaId!==(p.mediaId||'')||old.brand!==(p.brand||'')){
