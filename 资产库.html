@@ -71,6 +71,7 @@ function artwork(a){
  art.append(el('div','symbol',a.symbol||'文件'));art.append(el('span','tag',a.type));return art;
 }
 function loadAssetMedia(container,a,controls=false){
+ if(a.remoteUrl&&/^https?:\/\//i.test(a.remoteUrl)){const media=el('img');media.src=a.remoteUrl;media.alt=a.name||'';media.referrerPolicy='no-referrer';media.style.cssText='width:100%;height:100%;object-fit:contain;position:absolute;inset:0';media.onerror=()=>media.remove();const symbol=container.querySelector('.symbol');if(symbol)symbol.hidden=true;const tag=container.querySelector('.tag');container.insertBefore(media,tag||null);return;}
  if(!a.mediaId||!/^(image\/|video\/)/.test(a.mediaType||''))return;
  MediaStore.get(a.mediaId).then(file=>{
   if(!file||!container.isConnected)return;
