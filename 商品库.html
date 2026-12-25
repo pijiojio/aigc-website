@@ -159,7 +159,7 @@ dialog{border:1px solid #d3ddec;border-radius:16px;width:min(510px,94vw);padding
 <div class="actions"><button type="button" class="secondary" id="cancelForm">取消</button><button class="primary" type="submit">保存商品</button></div>
 <p class="notice" id="formNotice" aria-live="polite"></p></form></dialog>
 <dialog id="deleteDialog"><h2>删除商品</h2><p id="deleteText"></p><div class="actions"><button class="secondary" id="cancelDelete">取消</button><button class="primary" id="confirmDelete">确认删除</button></div></dialog>
-<script src="案例与分页.js"></script><script src="素材媒体.js"></script><script src="商品数据.js"></script><script src="个人设置.js"></script>
+<script src="案例与分页.js"></script><script src="素材媒体.js"></script><script src="商品数据.js"></script><script src="资产关联数据.js"></script><script src="个人设置.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -181,9 +181,10 @@ function render(){
   const tags=el('div','producttags');p.points.slice(0,3).forEach(x=>tags.append(el('span','',x)));body.append(tags);
   if(p.brand)body.append(el('p','muted','品牌 '+p.brand));
   body.append(el('p','muted','价格 '+(p.price===''?'未填写':p.price+' 元')+' / 库存 '+(p.stock===''?'未填写':p.stock)));
+  const assetCount=AssetData.forProduct(p.id).length,assetLink=el('a','secondary','关联资产 '+assetCount+' 项');assetLink.href='资产库.html?productId='+encodeURIComponent(p.id);assetLink.style.cssText='display:inline-block;text-decoration:none;margin-top:10px';
   const actions=el('div','actions'),edit=el('button','secondary','编辑'),del=el('button','secondary','删除');
   edit.onclick=()=>open(p);del.onclick=()=>{deleting=p.id;$('deleteText').textContent='确认删除“'+p.name+'”？已有任务中的商品记录将保留。';$('deleteDialog').showModal();};
-  actions.append(edit,del);body.append(actions);card.append(image,body);$('productGrid').append(card);
+  actions.append(edit,del);body.append(actions,assetLink);card.append(image,body);$('productGrid').append(card);
  });
  if(!list.length)$('productGrid').append(el('p','muted','暂无匹配商品'));
  const bar=$('productPages');bar.replaceChildren();const prev=el('button','secondary','上一页'),next=el('button','secondary','下一页');
@@ -217,9 +218,10 @@ $('productForm').onsubmit=async e=>{
  const file=$('productFile').files[0];let mediaId=existing?.mediaId;
  if(file){mediaId='product-'+id;try{await MediaStore.put(mediaId,file);}catch(e){$('formNotice').textContent='图片保存失败，请重试。';return;}}
  ProductData.save({id,name:$('productName').value.trim(),code,category:$('productCategory').value.trim(),state:$('productState').value,price:$('productPrice').value,stock:$('productStock').value,description:$('productDescription').value.trim(),brand:$('productBrand').value.trim(),sales:$('productSales').value,conversion:$('productConversion').value,points:$('productPoints').value.split('\n').map(s=>s.trim()).filter(Boolean),mediaId});
+ AssetData.syncProduct(ProductData.all().find(p=>p.id===id));
  $('productDialog').close();page=0;options();render();
 };
-$('cancelDelete').onclick=()=>$('deleteDialog').close();$('confirmDelete').onclick=()=>{ProductData.remove(deleting);$('deleteDialog').close();options();render();};
+$('cancelDelete').onclick=()=>$('deleteDialog').close();$('confirmDelete').onclick=()=>{AssetData.detachProduct(deleting);ProductData.remove(deleting);$('deleteDialog').close();options();render();};
 ['productSearch','categoryFilter','stateFilter'].forEach(id=>$(id).oninput=()=>{page=0;render();});
 options();render();
 </script></body></html>
