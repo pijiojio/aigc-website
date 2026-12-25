@@ -1,0 +1,20 @@
+.mediapreview,.mediaillustration{position:relative;overflow:hidden;width:100%;height:100%;min-height:70px;display:grid;place-items:center;background:#dcece8}
+.mediaillustration svg{position:absolute;inset:0;width:100%;height:100%}
+.illustrationproduct{position:relative;font-size:clamp(28px,5vw,72px);filter:drop-shadow(0 5px 5px #355a5140)}
+.actualmedia{display:block;width:100%;height:100%;object-fit:contain;background:#e9eef4}
+.sample .mediapreview,.sample .mediaillustration{height:100%;min-height:0}
+.sample .illustrationproduct{font-size:25px}
+.creativeart .mediaillustration{height:100%}
+.finishedtools{display:flex;justify-content:flex-end;margin-bottom:12px}
+.registerfield{display:grid;gap:5px;margin:12px 0;color:#405779}
+.registerfield input,.registerfield select{font:inherit;border:1px solid #d3ddec;border-radius:8px;padding:9px;background:white}
+.rowactions{display:flex;gap:8px;flex-wrap:wrap}
+.rowactions .listlink{white-space:nowrap}
+.finishedtools .secondary{margin-left:8px}
+.scorehistory{margin-top:12px;color:#657991;font-size:13px}
+.materialname .mediapreview{width:64px;height:44px;min-height:44px;flex:0 0 64px;border-radius:7px}
+.materialname .illustrationproduct{font-size:25px}
+.detailart .mediapreview,.scorevisual .mediapreview{height:100%}
+.sortchevron,.taskselect summary:after{display:inline-block;width:7px;height:7px;border:solid #73839a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);content:""}
+.sortchevron{margin:-3px 2px 0 1px}
+.taskselect summary:after{top:14px;right:12px}

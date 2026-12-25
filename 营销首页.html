@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIGC 营销平台  /  营销首页</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#20334d;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}
+.app{display:flex;min-height:100vh}.sidebar{width:216px;flex-shrink:0;background:#17263c;padding:25px 16px;color:#bfcbdd;display:flex;flex-direction:column;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;color:white;font-size:19px;font-weight:700}.logo{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#5677ed}
+.navlabel{font-size:11px;letter-spacing:1.5px;color:#8597b1;padding:0 12px;margin-bottom:10px}.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;margin:3px 0;color:#bfcbdd;text-decoration:none}
+.nav:hover{background:#243650;color:white}.nav.active{background:#304977;color:white;font-weight:600}.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7}.sidefoot{margin-top:auto;border-top:1px solid #34465e;padding:16px 8px 0;font-size:12px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 22%,#e9efff 0%,#f6f8fc 48%,#f6f8fc 100%)}
+header{height:65px;padding:0 28px;border-bottom:1px solid #dfe5ef;background:#fff;display:flex;align-items:center;justify-content:space-between;color:#718199}
+.user{display:flex;align-items:center;gap:10px;color:#475b76}.avatar{width:32px;height:32px;background:#e2e9ff;color:#3858bc;display:grid;place-items:center;border-radius:50%;font-weight:700}
+.center{width:min(800px,calc(100% - 48px));margin:auto; padding:64px 0 70px;text-align:center}
+.spark{margin:0 auto 18px;width:52px;height:52px;border-radius:17px;background:linear-gradient(135deg,#4265d8,#7b92f0);display:grid;place-items:center;box-shadow:0 7px 20px #4265d82c;color:white}
+.spark svg{width:30px;height:30px;fill:currentColor}
+h1{font-size:clamp(27px,3.2vw,40px);letter-spacing:-1px;margin:0 0 10px;color:#182b45}.sub{color:#657991;font-size:15px;margin:0 0 30px;line-height:1.6}
+.composer{background:#fff;border:1px solid #cfdaf0;box-shadow:0 8px 26px #334e8420;border-radius:20px;padding:16px;text-align:left}
+textarea{display:block;width:100%;min-height:102px;resize:vertical;border:0;outline:none;font:inherit;font-size:16px;line-height:1.65;color:#263b57;background:transparent}
+textarea::placeholder{color:#8291a7}.composefoot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hint{font-size:12px;color:#73839a}.send{border:0;border-radius:11px;background:#4265d8;color:white;padding:10px 18px;font:inherit;font-weight:600;cursor:pointer}.send:disabled{opacity:.5;cursor:default}
+.examples{text-align:left;margin-top:30px}.examples h2{font-size:14px;color:#526784;font-weight:600;margin:0 0 12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.example{background:#fff;border:1px solid #dce3ef;border-radius:12px;text-align:left;display:flex;align-items:flex-start;gap:11px;padding:14px;color:#263b57;font:inherit;cursor:pointer}
+.example:hover{border-color:#91a9ef;background:#f8faff}.exicon{width:32px;height:32px;flex-shrink:0;border-radius:9px;background:#e8eeff;display:grid;place-items:center;color:#4265d8;font-size:16px;font-weight:700}
+.example b{display:block;margin-bottom:4px;font-size:14px}.example small{display:block;color:#73839a;font-size:12px;line-height:1.5}
+@media(max-width:800px){.sidebar{width:62px;padding:18px 8px}.brand span,.navlabel,.nav span,.sidefoot{display:none}.nav{justify-content:center}.center{padding:40px 0}}
+@media(max-width:560px){.sidebar{display:none}.cards{grid-template-columns:1fr}header{padding:0 14px}.center{width:calc(100% - 28px)}}
+</style><style>
+.main{flex:1;min-width:0;width:auto}.center{width:min(800px,calc(100% - 48px))}
+header .brandlink{color:#20334d;text-decoration:none;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+header .logo{width:36px;height:36px;border-radius:11px;background:#5677ed;color:white;display:grid;place-items:center}
+</style><style>.sidebar .brandlink{color:white;text-decoration:none}.sidebar .brandlink:hover{opacity:.9}</style></head><body><div class="app"><aside class="sidebar"><a class="brand brandlink" href="营销首页.html" aria-label="AIGC 营销首页"><div class="logo">A</div><span>AIGC 营销</span></a><div><div class="navlabel">工作空间</div><a class="nav" href="运营工作台.html" title="运营工作台"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>运营工作台</span></a><a class="nav" href="任务管理.html" title="任务管理"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>任务管理</span></a><a class="nav" href="创新素材库.html" title="创新素材库"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span>创新素材库</span></a><a class="nav" href="广告成片.html" title="广告成片"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 6-6 4 4 3-3 4 4"/></svg><span>广告成片</span></a><a class="nav" href="数据看板.html" title="数据看板"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 18v-6M12 18V5M18 18V9"/></svg><span>数据看板</span></a><a class="nav" href="商品库.html" title="商品库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg><span>商品库</span></a><a class="nav" href="资产库.html" title="资产库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 3h9v10H3z M3 7V4h7l3 3h8v3"/></svg><span>资产库</span></a></div><a class="nav" href="个人中心.html" title="个人中心"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>个人中心</span></a><div class="sidefoot">内部工作空间<br>用增运营团队</div></aside>
+
+<main class="main"><header><span>工作空间　/　营销首页</span><div class="user">用增运营团队 <div class="avatar">运</div></div></header>
+<div class="center"><div class="spark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1 2.7 7.3L22 11l-7.3 2.7L12 21l-2.7-7.3L2 11l7.3-2.7L12 1Z"/></svg></div>
+<h1>今天想达成什么增长目标？</h1><p class="sub">描述用户增长目标，我来协助拆解需求、推荐商品并准备广告素材方案。</p>
+<form id="promptForm" class="composer"><textarea id="prompt" aria-label="描述增长需求" placeholder="例如，双11 面向母婴人群做拉新，在抖音信息流投放，优先推荐转化表现好的商品。"></textarea>
+<div class="composefoot"><span class="hint">可描述增长目标、目标人群、渠道和活动节点</span><button class="send" id="send" disabled>开始协作 </button></div></form>
+<section class="examples"><h2>试试这些增长任务</h2><div class="cards" id="examples"></div></section></div></main></div>
+<script src="个人设置.js"></script><script>
+const examples=[
+ ['新客获取','双11 面向母婴人群做拉新，计划在抖音信息流投放，请推荐适合的商品。','拉新 / 母婴 / 抖音'],
+ ['新客激活','针对注册后尚未下单的新用户，推荐适合首单转化的商品，在抖音信息流生成广告素材。','激活 / 首单转化'],
+ ['老客复购','针对购买过婴儿湿巾的老用户做复购增长，参考历史投放表现，生成竖屏场景视频。','复购 / 老用户'],
+ ['流失用户召回','面向近 30 天未活跃的母婴用户做召回，推荐适合的商品，生成图片和视频广告素材。','召回 / 沉默用户']
+];
+const input=document.getElementById('prompt'),send=document.getElementById('send');
+examples.forEach(([title,prompt,meta],i)=>{
+ const b=document.createElement('button');b.type='button';b.className='example';
+ const icon=document.createElement('span');icon.className='exicon';icon.textContent=['AI','+','提升','图片'][i];
+ const text=document.createElement('span'),name=document.createElement('b'),sub=document.createElement('small');
+ name.textContent=title;sub.textContent=meta;text.append(name,sub);b.append(icon,text);
+ b.onclick=()=>{input.value=prompt;send.disabled=false;input.focus();};document.getElementById('examples').append(b);
+});
+input.oninput=()=>send.disabled=!input.value.trim();
+document.getElementById('promptForm').onsubmit=e=>{
+ e.preventDefault();const prompt=input.value.trim();if(!prompt)return;
+ sessionStorage.setItem('aigc-new-prompt',prompt);location.href='运营工作台.html?new=1';
+};
+</script></body></html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIGC 营销平台  /  运营工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f7fb;color:#1e304a;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px}button,textarea{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:2px solid #5578e8;outline-offset:2px}.app{display:flex;min-height:100vh}.sidebar{width:216px;flex-shrink:0;background:#17263c;color:#aebdd2;padding:25px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;color:white;font-size:19px;font-weight:700}.logo{background:#5677ed;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;color:white;font-weight:800}.navlabel{font-size:11px;letter-spacing:1.5px;color:#8597b1;padding:0 12px;margin-bottom:10px}.nav{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;margin:3px 0;color:#bfcbdd}.nav.active{background:#304977;color:#fff;font-weight:600}.nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7}.sidefoot{margin-top:auto;border-top:1px solid #34465e;padding:16px 8px 0;font-size:12px;color:#aebdd2}.main{flex:1;min-width:0}.top{height:65px;border-bottom:1px solid #dfe5ef;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 28px}.crumb{color:#718199}.crumb b{color:#263b57}.user{display:flex;gap:10px;align-items:center;color:#475b76}.avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#e2e9ff;color:#3858bc;font-weight:700}.content{padding:24px 28px;max-width:1800px;margin:auto}.heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}h1{font-size:27px;letter-spacing:-.7px;margin:0 0 5px;color:#182b45}p{margin:0;line-height:1.65}.muted{color:#73839a;font-size:13px}.pill{display:inline-flex;align-items:center;border-radius:20px;padding:5px 10px;background:#edf2ff;color:#405fba;font-size:12px;font-weight:600}.workspace{display:grid;grid-template-columns:minmax(300px,1fr) minmax(340px,1fr);gap:16px;align-items:stretch}.panel{border:1px solid #dce3ef;border-radius:14px;background:#fff;overflow:hidden;min-width:0}.panelhead{padding:17px 19px;border-bottom:1px solid #e7ebf3;display:flex;align-items:center;justify-content:space-between}.panelhead h2{font-size:17px;margin:0;color:#213451}.panelhead span{font-size:12px;color:#72829a}.chat{display:flex;flex-direction:column;min-height:580px}.messages{padding:20px;flex:1;display:flex;flex-direction:column;gap:18px}.msg{display:flex;align-items:flex-start;gap:10px}.icon{width:30px;height:30px;border-radius:9px;flex-shrink:0;display:grid;place-items:center;font-size:12px;font-weight:700;background:#e5edff;color:#405fc0}.icon.ai{background:#e0f1ef;color:#08756c}.bubble{border-radius:4px 13px 13px 13px;background:#f1f4fa;padding:12px 15px;line-height:1.7;max-width:100%}.bubble.ai{background:#eef7f5}.bubble b{display:block;margin-bottom:4px}.compose{padding:15px 18px;border-top:1px solid #e7ebf3}.inputwrap{border:1px solid #cfd9ea;border-radius:12px;padding:10px;background:#fbfcff}.inputwrap textarea{width:100%;border:0;resize:vertical;background:transparent;min-height:48px;color:#263b57;outline:none}.composefoot{display:flex;align-items:center;justify-content:space-between;gap:8px}.primary{background:#4265d8;color:white;border:0;border-radius:8px;padding:9px 16px;font-weight:600}.secondary{background:white;border:1px solid #d3ddec;color:#405779;border-radius:8px;padding:8px 13px}.planbody{padding:18px}.progress{display:flex;gap:5px;margin:12px 0 18px}.progress i{height:4px;flex:1;border-radius:4px;background:#e1e7f2}.progress i:first-child{background:#5375dd}.section{border:1px solid #e0e6ef;border-radius:11px;padding:14px;margin-top:12px}.section h3{font-size:15px;margin:0 0 10px;display:flex;gap:8px;align-items:center}.num{background:#eaf0ff;color:#405fbb;border-radius:6px;padding:3px 6px;font-size:12px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.field{background:#f5f7fb;padding:9px 11px;border-radius:8px}.field small{display:block;color:#78889f;margin-bottom:4px}.field strong{font-weight:600}.product{display:flex;gap:10px;align-items:center}.thumb{width:48px;height:48px;border-radius:9px;background:#e8f1e7;display:grid;place-items:center;font-size:23px}.sectionfoot{display:flex;justify-content:flex-end;margin-top:12px}.pending{color:#8d5a14;background:#fff1d6;border-radius:20px;padding:4px 9px;font-size:12px}.footer{margin-top:14px;color:#77869a;font-size:12px}.notice{margin-top:12px;color:#367067;font-size:13px}.editfield{width:100%;border:1px solid #cfd9ea;border-radius:6px;padding:6px;color:inherit;background:white}@media(max-width:1100px){.sidebar{width:165px;padding:20px 10px}.content{padding:18px}.workspace{grid-template-columns:1fr 1fr}.top{padding:0 18px}}@media(max-width:850px){.sidebar{width:64px;padding:18px 8px}.brand span,.navlabel,.nav span,.sidefoot{display:none}.nav{justify-content:center}.workspace{grid-template-columns:1fr}.chat{min-height:400px}.top{height:56px}}@media(max-width:520px){.sidebar{display:none}.content{padding:12px}.top{padding:0 12px}.heading{align-items:flex-start;gap:6px}.user{font-size:12px}}
+.progress{gap:4px;margin:12px 0 18px}.progress i{height:32px;display:grid;place-items:center;white-space:nowrap;font-style:normal;font-size:12px;font-weight:600;color:#718199;background:#edf1f7!important;border-radius:6px}.progress i.current{background:#4265d8!important;color:white}.progress i.done{background:#e0ebff!important;color:#365bbb}
+</style>
+
+<style>
+.workspace{grid-template-columns:minmax(300px,.9fr) minmax(360px,1.1fr);align-items:start}
+.chat{min-height:570px;position:sticky;top:12px}.messages{max-height:55vh;overflow:auto;min-height:240px}
+.stagecard{padding:0;overflow:hidden}.stagehead{display:flex;align-items:center;gap:9px;width:100%;border:0;background:#fff;color:#213451;padding:14px;text-align:left}.stagehead b{font-size:15px}.stagehead .pending,.complete{margin-left:auto}.complete{font-size:12px;color:#08756c;background:#e2f2ef;border-radius:20px;padding:4px 9px}.chev{font-size:18px;color:#718199}.stagebody{border-top:1px solid #e6ebf3;padding:14px;display:grid;gap:12px}.pickrow{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #dce3ef;border-radius:9px;cursor:pointer}.pickrow:has(input:checked){background:#f1f5ff;border-color:#7e98e8}.pickrow input{accent-color:#4265d8}.stageactions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.briefinputs{display:grid;gap:10px}.briefinputs label{display:grid;gap:5px;color:#62758d;font-size:13px}.preview{background:#edf2ff;border:1px solid #d7e2ff;border-radius:12px;min-height:150px;display:grid;place-content:center;text-align:center;gap:5px}.previewicon{font-size:38px}dialog{border:1px solid #d3ddec;border-radius:16px;width:min(560px,94vw);padding:22px;color:#20334d}dialog::backdrop{background:#17263c66}input,textarea{font:inherit}.primary:disabled{opacity:.5;cursor:default}.stagebody>.primary{justify-self:end}.progress i{flex:1}.suggest{margin-top:8px;text-align:left;font-size:12px}.bubble{overflow-wrap:anywhere}
+@media(max-width:850px){.workspace{grid-template-columns:1fr}.chat{position:static}}
+</style>
+<style id="shared-navigation">
+.sidebar{width:216px;flex:0 0 216px;padding:25px 16px;gap:24px}
+.sidebar .nav{display:flex;align-items:center;gap:12px;padding:12px;margin:3px 0;color:#bfcbdd;border-radius:9px;text-decoration:none}
+.sidebar .nav.active{background:#304977;color:white;font-weight:600}
+.sidebar .nav svg{width:19px;height:19px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.7}
+@media(max-width:1100px){.sidebar{width:165px;flex-basis:165px;padding:20px 10px}}
+@media(max-width:850px){.sidebar{width:64px;flex-basis:64px;padding:18px 8px}.sidebar .nav{justify-content:center}.sidebar .nav span{display:none}}
+@media(max-width:520px){.sidebar{display:none}}
+</style>
+<link rel="stylesheet" href="工作流样式.css"><style>
+.sessionbanner:not([hidden]){display:flex;align-items:center;justify-content:space-between;padding:12px 16px;margin-bottom:16px;background:#eaf0ff;border:1px solid #cbd9fa;border-radius:10px;color:#304b9b}
+</style><style>.sidebar .brandlink{color:white;text-decoration:none}.sidebar .brandlink:hover{opacity:.9}</style></head><body>
+<div class="app"><aside class="sidebar"><a class="brand brandlink" href="营销首页.html" aria-label="AIGC 营销首页"><div class="logo">A</div><span>AIGC 营销</span></a><div><div class="navlabel">工作空间</div><a class="nav active" href="运营工作台.html" title="运营工作台"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg><span>运营工作台</span></a><a class="nav" href="任务管理.html" title="任务管理"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span>任务管理</span></a><a class="nav" href="创新素材库.html" title="创新素材库"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="m8 12 3 3 5-6"/></svg><span>创新素材库</span></a><a class="nav" href="广告成片.html" title="广告成片"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m4 17 6-6 4 4 3-3 4 4"/></svg><span>广告成片</span></a><a class="nav" href="数据看板.html" title="数据看板"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M6 18v-6M12 18V5M18 18V9"/></svg><span>数据看板</span></a><a class="nav" href="商品库.html" title="商品库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4z M3 7l9 4 9-4 M12 11v10"/></svg><span>商品库</span></a><a class="nav" href="资产库.html" title="资产库"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h7l2 3h9v10H3z M3 7V4h7l3 3h8v3"/></svg><span>资产库</span></a></div><a class="nav" href="个人中心.html" title="个人中心"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg><span>个人中心</span></a><div class="sidefoot">内部工作空间<br>用增运营团队</div></aside>
+<main class="main"><header class="top"><div class="crumb">工作空间　/　<b>运营工作台</b></div><div class="user">用增运营团队 <div class="avatar">运</div></div></header>
+<div class="content"><div class="heading"><div><h1>运营工作台</h1><p class="muted">描述增长目标，与 Agent 协作完成广告素材方案。</p></div></div>
+<div class="sessionbanner" id="sessionBanner" hidden><div><b id="sessionName"></b><p class="muted" id="sessionMeta"></p></div></div>
+<div class="workspace">
+<section class="panel chat"><div class="panelhead"><h2>Agent 对话</h2><span>当前任务</span></div>
+<div class="messages" id="messages">
+<div class="msg"><div class="icon">我</div><div class="bubble">双11期间，针对母婴人群做拉新，希望在抖音信息流投放，请帮我推荐商品并生成广告素材。</div></div>
+<div class="msg"><div class="icon ai">AI</div><div class="bubble ai"><b>商品推荐已准备</b>根据母婴拉新目标，我推荐了奶瓶、湿巾和推车。你可以在右侧勾选，也可以直接告诉我调整方向。</div></div>
+<div class="msg"><div class="icon">我</div><div class="bubble">去掉奶瓶，保留婴儿湿巾，增加婴儿睡袋。</div></div>
+<div class="msg"><div class="icon ai">AI</div><div class="bubble ai"><b>已调整选品</b>当前选择婴儿湿巾和婴儿睡袋。你可以继续调整并确认商品。</div></div>
+</div><div class="compose"><div class="inputwrap"><textarea id="input" placeholder="例如：增加婴儿睡袋"></textarea><div class="composefoot"><button class="primary" id="send">发送 </button></div></div></div></section>
+<section class="panel"><div class="panelhead"><h2>任务方案</h2><span class="pending" id="taskStatus"></span></div>
+<div class="planbody"><div class="progress" id="progress"></div><div id="planPanel"></div><p class="notice" id="liveNotice" aria-live="polite"></p></div></section>
+</div><p class="footer">交互原型  /  使用本地示例数据</p></div></main></div>
+<dialog id="picker"><div class="heading"><h2>商品库</h2><button class="secondary" id="pickerDone">完成选择</button></div><input class="editfield" id="pickerSearch" placeholder="搜索名称、类目或卖点"><div id="pickerList" style="display:grid;gap:10px;margin-top:14px"></div></dialog>
+<script src="案例与分页.js"></script><script src="素材媒体.js"></script><script src="工作流数据.js"></script><script src="商品数据.js"></script><script>
+const $=id=>document.getElementById(id);
+function message(who,body){const row=document.createElement('div');row.className='msg';const icon=document.createElement('div');icon.className='icon'+(who==='AI'?' ai':'');icon.textContent=who;const bubble=document.createElement('div');bubble.className='bubble'+(who==='AI'?' ai':'');bubble.textContent=body;row.append(icon,bubble);$('messages').append(row);$('messages').scrollTop=$('messages').scrollHeight;}
+// Rebuild the task panel around the current stage.
+const catalogItems=ProductData.all().filter(p=>p.state==='可用').map(p=>({
+ name:p.name,category:p.category,icon:p.name.slice(0,1),reason:p.points.join(' / ')||p.description||'待补充卖点',
+ points:p.points,productId:p.id,mediaId:p.mediaId,sales:p.sales,conversion:p.conversion
+}));
+let current=1, chosen=new Set([1,3].filter(i=>i<catalogItems.length)), expanded=1, briefData=null, previewVersion=1;
+let demandFields={'营销目标':'用户拉新','活动节点':'双11','目标人群':'母婴人群','投放渠道':'抖音信息流'};
+const resumeParam=new URLSearchParams(location.search).get('resume');
+const resumeId=resumeParam===null?null:Number(resumeParam);
+function resolveOriginal(id){
+ if(id===null)return null;
+ const live=FlowData.tasks().find(t=>t.id===id);if(live)return live;
+ try{
+  const t=JSON.parse(sessionStorage.getItem('aigc-legacy-task-'+id)||'null');
+  if(!t)return null;
+  return {...t,products:t.products||[t.product],brief:t.brief||{'营销目标':'用户拉新','活动节点':'待确认','目标人群':'待确认','投放渠道':'待确认'}};
+ }catch(e){return null;}
+}
+const original=resolveOriginal(resumeId);
+let restoring=false;
+function conversation(){
+ return [...$('messages').querySelectorAll('.msg')].map(row=>({
+  who:row.querySelector('.icon')?.textContent||'AI',text:row.querySelector('.bubble')?.textContent||''
+ }));
+}
+function snapshot(){return {demand:{...demandFields},products:[...chosen].map(i=>catalogItems[i].name),brief:briefData?{...briefData}:null,
+ current,expanded,previewVersion,messages:conversation()};}
+function saveDraft(){if(original&&!restoring)FlowData.draft(resumeId,snapshot());}
+const panel=$('planPanel'), dialog=$('picker'), list=$('pickerList');
+function node(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function action(label,fn,primary=false){const b=node('button',primary?'primary':'secondary',label);b.type='button';b.onclick=fn;return b;}
+function announce(t){$('liveNotice').textContent=t;}
+function names(){return [...chosen].map(i=>catalogItems[i].name).join('、');}
+function resetFromProducts(){current=1;expanded=1;briefData=null;previewVersion=1;}
+function makeBrief(){return {theme:'双11 '+names()+' 使用场景',selling:[...chosen].flatMap(i=>catalogItems[i].points||[]).join('、')||'围绕所选商品的日常使用价值',style:'自然光、生活化、近景展示',script:'镜头1：新手父母准备日常用品。\n镜头2：展示商品使用场景。\n镜头3：呈现卖点与行动提示。',format:'竖屏 9:16  /  15秒  /  1080P',count:'每个商品 3 条'};}
+function render(){
+ panel.replaceChildren();
+ const stages=['需求确认','商品确认','创意 Brief','素材预览'];
+ const prog=$('progress');prog.replaceChildren();
+ stages.forEach((s,i)=>{const el=node('i',i===current?'current':i<current?'done':'',s);prog.append(el);});
+ $('taskStatus').textContent=['待确认需求','待确认商品','待确认 Brief','待确认预览'][current];
+ const titles=['需求拆解','推荐商品','创意 Brief','素材预览'];
+ for(let i=0;i<4;i++){
+  const card=node('section','section stagecard');
+  const header=node('button','stagehead');header.type='button';header.setAttribute('aria-expanded',String(expanded===i));
+  header.append(node('span','num',String(i+1).padStart(2,'0')),node('b','',titles[i]),node('span',i<current?'complete':'pending',i<current?'已确认':i===current?'进行中':'待开始'),node('span','chev',expanded===i?'-':'+'));
+  header.onclick=()=>{expanded=expanded===i?-1:i;render();};card.append(header);
+  if(expanded===i){
+   const body=node('div','stagebody');
+   if(i===0){
+    const grid=node('div','fields');
+    const fields=Object.entries(demandFields);
+    fields.forEach(([k,v])=>{const f=node('div','field');f.append(node('small','',k));const input=node('input','editfield');input.value=v;input.dataset.field=k;input.oninput=()=>{demandFields[k]=input.value;};f.append(input);grid.append(f);});body.append(grid);
+    body.append(action('确认需求',()=>{current=1;expanded=1;render();announce('需求已确认。');},true));
+   }else if(i===1){
+    body.append(node('p','muted','可勾选多个商品，也可从商品库补充。'));
+    const ids=[...new Set([...catalogItems.slice(0,4).map((_,i)=>i),...chosen])];
+    ids.forEach(id=>{const p=catalogItems[id];const row=node('label','pickrow');const check=node('input');check.type='checkbox';check.checked=chosen.has(id);
+     check.onchange=()=>{if(check.checked)chosen.add(id);else chosen.delete(id);resetFromProducts();render();};
+     const info=node('div');info.append(node('b','',p.name),node('p','muted',p.category+'  /  '+p.reason));row.append(check,node('span','thumb',p.icon),info);body.append(row);
+    });
+    const foot=node('div','stageactions');foot.append(action('打开商品库',openPicker),action('确认商品',()=>{if(!chosen.size)return;current=2;expanded=2;briefData=makeBrief();render();announce('商品已确认，创意方案已更新。');message('AI','已确认 '+names()+'，请核对创意 Brief。');},true));foot.lastChild.disabled=!chosen.size;body.append(foot);
+   }else if(i===2){
+    if(!briefData)body.append(node('p','muted','确认商品后生成创意方案。'));
+    else{
+     const fields=node('div','briefinputs');
+     Object.entries({theme:'创意主题',selling:'核心卖点',style:'画面风格',script:'视频脚本与分镜',format:'素材规格',count:'生成数量'}).forEach(([key,label])=>{
+      const l=node('label','',label);const input=node('textarea','editfield');input.rows=key==='script'?3:1;input.value=briefData[key];input.oninput=()=>{briefData[key]=input.value;if(current>2){current=2;announce('方案已修改，请重新确认 Brief。');}};l.append(input);fields.append(l);
+     });body.append(fields,action('确认 Brief',()=>{current=3;expanded=3;render();announce('Brief 已确认。');message('AI','创意方案已确认，可以生成预览。');},true));
+    }
+   }else if(i===3){
+    if(current<3)body.append(node('p','muted','确认 Brief 后生成实时预览。'));
+    else{
+     const preview=node('div','preview');preview.append(node('span','previewicon',chosen.size?catalogItems[[...chosen][0]].icon:'瓶'),node('b','',names()),node('p','muted','预览示意  /  版本 '+previewVersion+'  /  9:16'));
+     body.append(preview);
+     const foot=node('div','stageactions');foot.append(action('重新生成预览',()=>{previewVersion++;render();announce('已更新预览示意。');}),action('确认并批量生成',()=>{const id=FlowData.submit(demandFields,[...chosen].map(i=>catalogItems[i].name),snapshot(),original?resumeId:null);
+     if(original){FlowData.clearDraft(resumeId);restoring=true;}
+     location.href='任务管理.html?task='+id;},true));body.append(foot);
+    }
+   }
+   card.append(body);
+  }
+  panel.append(card);
+ }
+}
+function openPicker(){$('pickerSearch').value='';renderPicker();dialog.showModal();}
+function renderPicker(){
+ const q=$('pickerSearch').value.trim();list.replaceChildren();
+ catalogItems.forEach((p,i)=>{if(q&&!(p.name+p.category+p.reason).includes(q))return;
+  const row=node('div','pickrow');const cb=node('input');cb.type='checkbox';cb.checked=chosen.has(i);cb.onchange=()=>{if(cb.checked)chosen.add(i);else chosen.delete(i);resetFromProducts();render();};
+  const info=node('div');info.append(node('b','',p.name),node('p','muted',p.category+'  /  '+p.reason));row.append(cb,node('span','thumb',p.icon),info);list.append(row);
+ });
+ if(!list.children.length)list.append(node('p','muted','没有匹配商品，请换个关键词。'));
+}
+$('pickerSearch').oninput=renderPicker;
+$('pickerDone').onclick=()=>{dialog.close();expanded=1;render();announce('已更新选择，请确认商品。');};
+$('send').onclick=()=>{
+ const value=$('input').value.trim();if(!value)return;message('我',value);$('input').value='';
+ const matches=catalogItems.map((p,i)=>value.includes(p.name)||value.includes(p.category)||value.includes(p.name.replace('婴儿',''))?i:-1).filter(i=>i>=0);
+ if(matches.length){
+  if(/去掉|删除|移除/.test(value)){catalogItems.forEach((p,i)=>{if(new RegExp('(去掉|删除|移除)'+p.name).test(value))chosen.delete(i);if(new RegExp('(增加|添加|保留)'+p.name).test(value))chosen.add(i);});}
+  else if(/增加|添加|保留/.test(value))matches.forEach(i=>chosen.add(i));
+  else chosen=new Set(matches);
+  resetFromProducts();render();message('AI','已更新推荐商品：'+(names()||'暂无选中商品')+'。请在右侧确认。');
+ }else if(/商品|选品|换/.test(value)){openPicker();message('AI','请在商品库搜索并勾选商品。');}
+ else if(briefData&&/卖点|风格|脚本|主题/.test(value)){
+  const key=value.includes('卖点')?'selling':value.includes('风格')?'style':value.includes('脚本')?'script':'theme';
+  briefData[key]=value.replace(/^.*?(调整为|改为|改成|换成)[：: ]*/,'');current=2;expanded=2;render();message('AI','已更新'+({selling:'核心卖点',style:'画面风格',script:'脚本',theme:'创意主题'}[key])+'，请确认 Brief。');
+ }else message('AI','可以输入“换成婴儿湿巾”或“增加婴儿睡袋”调整选品。');
+};
+const freshPrompt=new URLSearchParams(location.search).has('new')?sessionStorage.getItem('aigc-new-prompt'):null;
+if(freshPrompt&&!original){
+ sessionStorage.removeItem('aigc-new-prompt');
+ $('messages').replaceChildren();message('我',freshPrompt);
+ const goal=['拉新','激活','复购','召回','转化','曝光'].find(x=>freshPrompt.includes(x));
+ const event=freshPrompt.match(/双11|618|双12|春节|开学季|新品/);
+ const audience=freshPrompt.match(/母婴人群|新手父母|亲子家庭|通勤人群|年轻人|母婴/);
+ const channel=freshPrompt.match(/抖音信息流|抖音|小红书|快手|微信/);
+ demandFields={'营销目标':goal==='拉新'?'用户拉新':goal||'待确认','活动节点':event?.[0]||'待确认','目标人群':audience?.[0]||'待确认','投放渠道':channel?.[0]||'待确认'};
+ const matches=catalogItems.map((p,i)=>freshPrompt.includes(p.name)||freshPrompt.includes(p.name.replace('婴儿',''))?i:-1).filter(i=>i>=0);
+ if(matches.length)chosen=new Set(matches);
+ else chosen=new Set(catalogItems.map((p,i)=>p.category==='通勤'?-1:i).filter(i=>i>=0).slice(0,3));
+ current=0;expanded=0;briefData=null;
+ message('AI','已根据你的描述整理需求，并准备了候选商品。请先核对右侧需求字段。');
+}
+if(original){
+ restoring=true;
+ const saved=FlowData.draft(resumeId)||original.session;
+ const data=saved||{demand:original.brief,products:original.products,brief:null,current:1,expanded:1};
+ if(data.demand)demandFields={...demandFields,...data.demand};
+ chosen=new Set();
+ (data.products||[]).forEach(name=>{
+  let i=catalogItems.findIndex(p=>p.name===name);
+  if(i<0){i=catalogItems.length;catalogItems.push({name,category:'已选商品',icon:'图片',reason:'来自历史方案'});}
+  chosen.add(i);
+ });
+ briefData=data.brief||null;current=Math.min(3,data.current??1);expanded=current;previewVersion=data.previewVersion||1;
+ if(data.messages?.length){
+  $('messages').replaceChildren();data.messages.forEach(m=>message(m.who,m.text));
+ }else{
+  $('messages').replaceChildren();message('AI','已恢复历史需求和选品。此任务未保存完整对话，请核对方案。');
+ }
+ $('sessionBanner').hidden=false;$('sessionName').textContent=original.name;
+ $('sessionMeta').textContent='基于方案 V'+(original.version||1)+' 继续协作  /  提交后创建新版本';
+ restoring=false;
+}
+render();
+if(original){
+ document.addEventListener('input',()=>setTimeout(saveDraft,0));
+ document.addEventListener('change',()=>setTimeout(saveDraft,0));
+ document.addEventListener('click',()=>setTimeout(saveDraft,0));
+ window.addEventListener('beforeunload',saveDraft);
+}
+
+</script><script src="个人设置.js"></script></body></html>

@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>AIGC 营销平台</title>
+<script src="个人设置.js"></script><script>
+const allowed=['营销首页','运营工作台','任务管理','创新素材库','数据看板'];
+const landing=PersonalSettings.read().landing;
+location.replace((allowed.includes(landing)?landing:'营销首页')+'.html');
+</script></html>
